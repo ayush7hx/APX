@@ -1,7 +1,6 @@
 import discord
 from discord.ext import commands
 import aiosqlite
-import asyncio
 from utils.Tools import *
 
 
@@ -104,14 +103,6 @@ class Antinuke(commands.Cog):
           await setup_message.edit(embed=setup_embed)
           return
 
-        await asyncio.sleep(1)
-        setup_embed.description += "\n✅ Checking INF's role position for optimal configuration..."
-        await setup_message.edit(embed=setup_embed)
-
-        await asyncio.sleep(1)
-        setup_embed.description += "\n✅ | Crafting and configuring the APX Supreme role..."
-        await setup_message.edit(embed=setup_embed)
-        
         try:
           role = await ctx.guild.create_role(
             name="APX Supreme",
@@ -131,9 +122,6 @@ class Antinuke(commands.Cog):
           await setup_message.edit(embed=setup_embed)
           return
 
-        await asyncio.sleep(1)
-        setup_embed.description += "\n✅| Ensuring precise placement of the APX Supreme role..."
-        await setup_message.edit(embed=setup_embed)
         try:
           await ctx.guild.edit_role_positions(positions={role: 1})
         except discord.Forbidden:
@@ -145,18 +133,9 @@ class Antinuke(commands.Cog):
           await setup_message.edit(embed=setup_embed)
           return
 
-        await asyncio.sleep(1)
-        setup_embed.description += "\n✅ | Safeguarding your changes..."
-        await setup_message.edit(embed=setup_embed)
-
-        await asyncio.sleep(1)
-        setup_embed.description += "\n✅ | Activating the Antinuke Modules for enhanced security...!!"
-        await setup_message.edit(embed=setup_embed)
-
         await self.db.execute('INSERT OR REPLACE INTO antinuke (guild_id, status) VALUES (?, ?)', (guild_id, True))
         await self.db.commit()
 
-        await asyncio.sleep(1)
         await setup_message.delete()
 
         embed = discord.Embed(

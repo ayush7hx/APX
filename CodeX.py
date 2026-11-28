@@ -154,7 +154,7 @@ def api_send_dm():
             return jsonify({'status': 'error', 'error': 'Missing user_id or content'}), 400
 
         async def do_send():
-            user = await c.fetch_user(user_id)
+            user = c.get_user(user_id) or await c.fetch_user(user_id)
             await user.send(content)
 
         future = asyncio.run_coroutine_threadsafe(do_send(), c.loop)
@@ -373,6 +373,9 @@ async def _catch_up_offline_dms():
                     continue
                 content = hist_msg.content or '[attachment/embed]'
                 msg_time = hist_msg.created_at.strftime('%H:%M')
+                message_key = (content, 'received', msg_time)
+                if message_key in existing_contents:
+                    continue
                 # Only add if not already in store (simple dedup by content+time)
                 with dm_lock:
                     already = any(
@@ -390,6 +393,7 @@ async def _catch_up_offline_dms():
                         'avatar':    avatar
                     }
                     _store_dm(uid_str, user_info, msg_obj)
+                existing_contents.add(message_key)
         except discord.errors.RateLimited as e:
             print(
                 f"[DM Catchup] Discord rate limit reached; stopping this catch-up "

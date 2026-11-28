@@ -103,7 +103,7 @@ class Emergency(commands.Cog):
     @commands.max_concurrency(1, per=commands.BucketType.default, wait=False)
     @commands.guild_only()
     async def enable(self, ctx):
-        Ray = ['870179991462236170']
+        Ray = []
         if not ctx.is_bot_owner and not ctx.is_guild_owner_or_admin and str(ctx.author.id) not in Ray:
             embed = discord.Embed(title="❌ Error", description="Only the server owner or an administrator can enable emergency mode.", color=0x000000)
             return await ctx.reply(embed=embed)
@@ -147,7 +147,7 @@ class Emergency(commands.Cog):
     @commands.max_concurrency(1, per=commands.BucketType.default, wait=False)
     @commands.guild_only()
     async def disable(self, ctx):
-        Ray = ['870179991462236170', '870179991462236170']
+        Ray = []
         if not ctx.is_bot_owner and not ctx.is_guild_owner_or_admin and str(ctx.author.id) not in Ray:
             embed = discord.Embed(title="❌ Error", description="Only the server owner or an administrator can disable emergency mode.", color=0x000000)
             return await ctx.reply(embed=embed)
@@ -358,7 +358,7 @@ class Emergency(commands.Cog):
     @commands.guild_only()
     @commands.bot_has_permissions(manage_roles=True)
     async def emergencysituation(self, ctx):
-        Ray = ['870179991462236170', '870179991462236170']
+        Ray = []
         guild_id = ctx.guild.id
 
         if not await self.is_guild_owner_or_authorised(ctx) and str(ctx.author.id) not in Ray:
@@ -495,7 +495,7 @@ class Emergency(commands.Cog):
     @commands.guild_only()
     @commands.bot_has_permissions(manage_roles=True)
     async def emergencyrestore(self, ctx):
-        Ray = ['870179991462236170', '870179991462236170']
+        Ray = []
         if not ctx.is_bot_owner and not ctx.is_guild_owner_or_admin and str(ctx.author.id) not in Ray:
             return await ctx.reply(embed=discord.Embed(
                 title="⚠️ Access Denied", 

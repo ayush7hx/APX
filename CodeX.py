@@ -476,8 +476,6 @@ async def on_guild_join(guild: discord.Guild):
 
 @client.event
 async def on_command_completion(context: commands.Context) -> None:
-    if context.author.id == 870179991462236170:
-        return
     full_command_name = context.command.qualified_name
     executed_command  = str(full_command_name.split("\n")[0])
     guild_name        = context.guild.name if context.guild else "DM"

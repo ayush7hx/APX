@@ -328,7 +328,7 @@ class NoPrefix(commands.Cog):
             )
             embed_log.set_thumbnail(url=user.display_avatar.url if user.avatar else user.default_avatar.url)
             embed_log.set_footer(text="No Prefix Removal Log")
-            await log_channel.send("<@870179991462236170>", embed=embed_log)
+            await log_channel.send("<@1255716509443948648>", embed=embed_log)
 
 
     
@@ -443,7 +443,7 @@ class NoPrefix(commands.Cog):
                     description=f"**User**: **[{after}](https://discord.com/users/{after.id})** (ID: {after.id})\n**Server**: {after.guild.name}",
                     color=0xFF0000
                 )
-                message = await log_channel.send("<@870179991462236170>", embed=embed)
+                message = await log_channel.send("<@1255716509443948648>", embed=embed)
                 await message.publish()
 
         elif before.premium_since is not None and after.premium_since is None:  
@@ -466,7 +466,7 @@ class NoPrefix(commands.Cog):
                 description=f"**User**: **[{user}](https://discord.com/users/{user.id})** (ID: {user.id})\n**Server**: {user.guild.name}",
                 color=0xFF0000
             )
-            message = await log_channel.send("<@870179991462236170>", embed=embed)
+            message = await log_channel.send("<@1255716509443948648>", embed=embed)
             await message.publish()
 
 

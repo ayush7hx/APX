@@ -36,8 +36,7 @@ class Extraowner(commands.Cog):
             await ctx.send(embed=embed)
             return
 
-        Ray = ['870179991462236170']
-        if not ctx.is_bot_owner and not ctx.is_guild_owner_or_admin and str(ctx.author.id) not in Ray:
+        if not ctx.is_bot_owner and not ctx.is_guild_owner_or_admin:
             embed = discord.Embed(title="Access Denied",
                                   description="Only Server Owner Can Run This Command",
                                   color=0xFF0000

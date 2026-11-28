@@ -14,7 +14,7 @@ class Nightmode(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
         self.bot.loop.create_task(self.initialize_db())
-        self.ricky = ['870179991462236170',]
+        self.ricky = []
         self.color = 0xFF0000  
 
     async def initialize_db(self):

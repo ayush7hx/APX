@@ -3,14 +3,8 @@ from discord.ext import commands
 from plain_dm import send_plain_dm
 
 # --- AUTHORIZED STAFF IDs ---
-# In the list below, add the Discord User IDs of the staff members
-# you want to grant permission to use this command.
-# Example: authorized_staff_ids = [123456789012345678, 987654321098765432]
-
 authorized_staff_ids = [
-    1263404140965396555, # Add the first staff member's ID here
-    870179991462236170, # Add the second staff member's ID here
-    # You can add as many staff IDs as you need
+    1255716509443948648,
 ]
 
 class StaffDMCog(commands.Cog):
